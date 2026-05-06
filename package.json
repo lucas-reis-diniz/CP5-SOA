@@ -4,7 +4,7 @@
   "description": "Sistema de Reserva de Hotel - API REST (CP2 SOA FIAP)",
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp -r src/database/migrations dist/database/ && cp -r src/database/seeds dist/database/",
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
     "migrate": "ts-node src/database/migrate.ts",

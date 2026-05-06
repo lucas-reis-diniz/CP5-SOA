@@ -29,6 +29,24 @@ app.get('/', (_req, res) => {
   });
 });
 
+// Rota de debug (remover em producao)
+app.get('/debug/db', (_req, res) => {
+  try {
+    const { getDb } = require('./config/database');
+    const db = getDb();
+    const guests = db.exec('SELECT id, full_name FROM guests');
+    const rooms = db.exec('SELECT id, number, type FROM rooms');
+    const reservations = db.exec('SELECT id, status FROM reservations');
+    res.json({
+      guests: guests[0]?.values || [],
+      rooms: rooms[0]?.values || [],
+      reservations: reservations[0]?.values || [],
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Tratamento de erros centralizado
 app.use(errorHandler);
 
